@@ -1,0 +1,13 @@
+Frosty154 1.5.2 | TCPlanes Tu-154M 0.10.0 | MSFS 2024 for Windows x64
+Concept and creation by Irakli Bazadze (IKI_SIMOPS).
+Developed with assistance from ChatGPT (OpenAI).
+
+1. Close MSFS. Run Frosty154-Setup.msi to install the Frosty154 manager for your current Windows account.
+2. Open Frosty154 from the desktop or Start menu. Review the detected Community path. Click it to change the location if necessary.
+3. Click Install to generate the EFB and visual packages from your local TCPlanes aircraft. Allow several minutes and at least 1 GB of free space. Wait for confirmation before starting MSFS.
+4. Load the Tu-154M. Open Frosty154 on the EFB and select Follow weather or manual snow and frost. GSX Pro is optional. This add-on is visual only.
+
+Removal: Close MSFS. Open Frosty154 and click Uninstall first. Then remove Frosty154 Manager in Windows Settings > Apps > Installed apps. Windows removes only the manager, not the locally generated simulator packages. Reinstall the manager if you removed it first.
+Install and Uninstall move existing recognized 1.5.1 or 1.5.2 packages to a dated recovery folder beside Community. The two package names are iki-frosty154-efb and zz-iki-frosty154. Keep backups if required. Older versions, incomplete installations and symbolic links are not managed. Manually inspect conflicts before proceeding. No base aircraft is distributed or overwritten.
+
+A local Python runtime and Tcl/Tk are included with their licenses. No separate Python installation is required. The MSI is unsigned. Keep security software enabled and stop on warnings. No online services or administrator account are required by the manager. Do not run the old Frosty154-Setup.exe.
