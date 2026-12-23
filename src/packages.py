@@ -1,5 +1,5 @@
 from pathlib import Path
-import os,json,shutil,re
+import json,shutil
 from xml.etree import ElementTree as ET
 import surfaces,binding
 ROOT=Path(__file__).resolve().parent
@@ -8,38 +8,29 @@ OLD='zz-iki-fl04-tu154m-visual'
 NEW='zz-iki-frosty154'
 APP='iki-frosty154-efb'
 MODEL=Path('SimObjects/Airplanes/TU154M_NATIVE/common/model')
-def locate(src):
-    direct=src/BASE
-    def compatible(d):
-        try:
-            return json.loads((d/'manifest.json').read_bytes()).get('package_version')=='0.10.0' and all((d/MODEL/f).is_file() for f in ('TU154M_2024_ext.xml','TU154M_2024_interior.xml','x0_TU154M_2024_ext.gltf'))
-        except (OSError,ValueError,AttributeError):return False
-    if compatible(direct):return direct
-    hits=[x for x in src.iterdir() if x.is_dir() and (x/MODEL).is_dir() and compatible(x)]
-    check(len(hits)==1,'Select a Community folder containing one TCPlanes Tu-154M 0.10.0.')
-    return hits[0]
-def detect():
-    paths=[Path(os.environ['APPDATA'])/'Microsoft Flight Simulator 2024',Path(os.environ['LOCALAPPDATA'])/'Packages/Microsoft.Limitless_8wekyb3d8bbwe/LocalCache']
-    roots=[]
-    for path in paths:
-        cfg=path/'UserCfg.opt'
-        if cfg.is_file():
-            hit=re.search(r'InstalledPackagesPath\s+"([^"]+)"',cfg.read_text(encoding='utf-8-sig',errors='ignore'),re.I)
-            if hit:
-                base=Path(os.path.expandvars(hit[1]))
-                if base.is_absolute():roots.append(base if base.name.lower()=='community' else base/'Community')
-    roots.extend(p/'Packages/Community' for p in paths)
-    options=[]
-    for root in dict.fromkeys(roots):
-        try:
-            if not root.is_dir():continue
-            if (root/NEW).exists() or (root/APP).exists():return root
-            locate(root)
-            options.append(root)
-        except (ValueError,OSError):continue
-    if options:return options[0]
-    raise ValueError('Tu-154M 0.10.0 not detected. Select your Community folder.')
+VERSION = '1.5.3'
 
+def locate(src):
+    src = Path(src).absolute()
+    check(src.is_dir(), "Choose the aircraft package, Community, or a local add-on library.")
+    if (src/MODEL).is_dir():
+        base = src
+    elif (src/BASE/MODEL).is_dir():
+        base = src/BASE
+    else:
+        hits = [d for d in src.iterdir() if (d/MODEL/'x0_TU154M_2024_ext.gltf').is_file()]
+        check(len(hits)==1, "Choose the original native Tu-154M folder containing manifest.json. An empty destination cannot be used as the aircraft source.")
+        base = hits[0]
+    check(base.name.lower() not in (NEW,APP), "Choose the original Tu-154M, not a Frosty154 package.")
+    meta=json.loads((base/'manifest.json').read_bytes())
+    version=meta.get('package_version','missing')
+    check(version=='0.10.0', f"Found manifest package_version {version}. This build targets 0.10.0. RC numbers are separate. Do not edit manifest.json.")
+    for stem in ['x0_TU154M_2024_ext','x0_TU154M_2024_interior','x1_TU154M_2024_ext','x2_TU154M_2024_ext']:
+        for ext in ('.gltf','.bin'):
+            check((base/MODEL/(stem+ext)).is_file(), 'Missing native aircraft file: '+stem+ext)
+    for ext in ('ext','interior'):
+        check((base/MODEL/('TU154M_2024_'+ext+'.xml')).is_file(), 'Missing model XML: '+ext)
+    return base
 
 def check(ok,error):
     if not ok:raise ValueError(error)
@@ -90,8 +81,10 @@ def build(src,out):
     appdir=out/APP/'html_ui/efb_ui/efb_apps/Frosty154'
     appdir.mkdir(parents=True)
     shutil.copyfile(ROOT/'Frosty154.js',appdir/'Frosty154.js')
-    common=dict(creator='IKI_SIMOPS',manufacturer='IKI_SIMOPS',package_version='1.5.2',minimum_game_version='1.9.24',release_notes={'neutral':{'LastUpdate':'','OlderHistory':''}})
+    common=dict(creator='IKI_SIMOPS',manufacturer='IKI_SIMOPS',package_version=VERSION,minimum_game_version='1.9.24',release_notes={'neutral':{'LastUpdate':'','OlderHistory':''}})
     package(out/APP,dict(common,title='Frosty154 EFB',content_type='MISC',dependencies=[]))
     package(out/NEW,dict(common,title='Frosty154 Tu-154M snow and glass',content_type='AIRCRAFT',dependencies=[dict(name=base.name,package_version='0.10.0')],package_order_hint='CUSTOM_SIMOBJECTS',export_type='Community'))
     verify(out)
+
+
 
