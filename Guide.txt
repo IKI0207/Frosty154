@@ -1,13 +1,13 @@
-Frosty154 1.5.2 | TCPlanes Tu-154M 0.10.0 | MSFS 2024 for Windows x64
-Concept and creation by Irakli Bazadze (IKI_SIMOPS).
-Developed with assistance from ChatGPT (OpenAI).
+Frosty154 1.5.3 | Windows x64 | MSFS 2024 | TCPlanes native Tu-154M
+Created by Irakli Bazadze (IKI_SIMOPS) with assistance from ChatGPT.
 
-1. Close MSFS. Run Frosty154-Setup.msi to install the Frosty154 manager for your current Windows account.
-2. Open Frosty154 from the desktop or Start menu. Review the detected Community path. Click it to change the location if necessary.
-3. Click Install to generate the EFB and visual packages from your local TCPlanes aircraft. Allow several minutes and at least 1 GB of free space. Wait for confirmation before starting MSFS.
-4. Load the Tu-154M. Open Frosty154 on the EFB and select Follow weather or manual snow and frost. GSX Pro is optional. This add-on is visual only.
+Close MSFS. Run the MSI for your Windows account, then open Frosty154 from Start or the desktop.
+The unsigned MSI includes Python and Tcl/Tk. Keep security software enabled. For a source-only build see https://github.com/IKI0207/Frosty154-Manual
 
-Removal: Close MSFS. Open Frosty154 and click Uninstall first. Then remove Frosty154 Manager in Windows Settings > Apps > Installed apps. Windows removes only the manager, not the locally generated simulator packages. Reinstall the manager if you removed it first.
-Install and Uninstall move existing recognized 1.5.1 or 1.5.2 packages to a dated recovery folder beside Community. The two package names are iki-frosty154-efb and zz-iki-frosty154. Keep backups if required. Older versions, incomplete installations and symbolic links are not managed. Manually inspect conflicts before proceeding. No base aircraft is distributed or overwritten.
+1. Aircraft source: select the original tu154m-fs-native folder containing manifest.json, its library parent, or Community. Source files are read only. 0.10.0 means manifest package_version. RC-43 is a release label, not the manifest version. RC-43 compatibility has not been independently verified. Do not edit the aircraft manifest.
+2. Destination: select Community or an existing physical library folder outside the aircraft. The destination may be empty and may have any name. The parent must be writable. Allow at least 1 GB free. Check the resolved path in the confirmation.
+3. Addons Linker: disable old Frosty154 links first. Use the physical library as destination. If the aircraft link has a different name, select the aircraft link in Community as source. After Install enable iki-frosty154-efb, zz-iki-frosty154 and the original aircraft in Linker. Do not activate duplicate copies.
+4. Choose Install. The manager builds and validates separate packages before replacing recognized 1.5.1, 1.5.2 or 1.5.3 pairs. Existing copies move to a dated recovery folder beside the destination. Keep recovery folders disabled. For a change of destination remove the previous pair first.
+5. In MSFS open Frosty154 on the EFB. GSX Pro is optional. Visual effects only.
 
-A local Python runtime and Tcl/Tk are included with their licenses. No separate Python installation is required. The MSI is unsigned. Keep security software enabled and stop on warnings. No online services or administrator account are required by the manager. Do not run the old Frosty154-Setup.exe.
+Removal: close MSFS, disable the two Frosty154 links if applicable, select the original physical destination and click Uninstall. Remove the manager via Windows Settings afterwards. Windows alone only removes the manager. Local folder preferences are stored in %LOCALAPPDATA%/IKI_SIMOPS/Frosty154/folders.json.
