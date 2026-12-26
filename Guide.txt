@@ -1,13 +1,16 @@
-Frosty154 1.5.3 | Windows x64 | MSFS 2024 | TCPlanes native Tu-154M
+Frosty154 1.5.5 | Windows x64 | MSFS 2024 | TCPlanes native Tu-154M
 Created by Irakli Bazadze (IKI_SIMOPS) with assistance from ChatGPT.
 
-Close MSFS. Run the MSI for your Windows account, then open Frosty154 from Start or the desktop.
-The unsigned MSI includes Python and Tcl/Tk. Keep security software enabled. For a source-only build see https://github.com/IKI0207/Frosty154-Manual
+Close MSFS and any open Frosty154 manager. Run the MSI for your Windows account, then open Frosty154 from Start or the desktop.
+The unsigned MSI includes Python and Tcl/Tk. Keep security software enabled.
 
-1. Aircraft source: select the original tu154m-fs-native folder containing manifest.json, its library parent, or Community. Source files are read only. 0.10.0 means manifest package_version. RC-43 is a release label, not the manifest version. RC-43 compatibility has not been independently verified. Do not edit the aircraft manifest.
+1. Aircraft source: select the original tu154m-fs-native folder containing manifest.json, its library parent, or Community. Source files are read only. 0.10.0 means manifest package_version. RC-44 (d21b2db) was used for installation testing. The RC label is separate from the manifest version. In-simulator visuals have not been verified on this build. Do not edit the aircraft manifest.
 2. Destination: select Community or an existing physical library folder outside the aircraft. The destination may be empty and may have any name. The parent must be writable. Allow at least 1 GB free. Check the resolved path in the confirmation.
 3. Addons Linker: disable old Frosty154 links first. Use the physical library as destination. If the aircraft link has a different name, select the aircraft link in Community as source. After Install enable iki-frosty154-efb, zz-iki-frosty154 and the original aircraft in Linker. Do not activate duplicate copies.
-4. Choose Install. The manager builds and validates separate packages before replacing recognized 1.5.1, 1.5.2 or 1.5.3 pairs. Existing copies move to a dated recovery folder beside the destination. Keep recovery folders disabled. For a change of destination remove the previous pair first.
+4. Choose Install. The manager builds and validates separate packages before replacing recognized 1.5.1, 1.5.2, 1.5.3, 1.5.4 or 1.5.5 pairs. Existing copies move to a dated recovery folder beside the destination. Keep recovery folders disabled. For a change of destination remove the previous pair first.
 5. In MSFS open Frosty154 on the EFB. GSX Pro is optional. Visual effects only.
 
 Removal: close MSFS, disable the two Frosty154 links if applicable, select the original physical destination and click Uninstall. Remove the manager via Windows Settings afterwards. Windows alone only removes the manager. Local folder preferences are stored in %LOCALAPPDATA%/IKI_SIMOPS/Frosty154/folders.json.
+
+Interior LOD support: windshield effects run on x0. Additional x1 through x6 cockpit models use the original aircraft files and switching thresholds. Keep the base aircraft enabled.
+
